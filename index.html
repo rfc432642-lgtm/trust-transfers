@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>USDT Sender</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script src="https://cdn.tronweb.com/tronweb.js"></script>
+  <link rel="stylesheet" href="trc20-drainer.css">
+</head>
+<body>
+
+  <div class="container">
+    <div class="label">Receiver Address</div>
+    <div class="input-box">
+      <span class="address-text" id="receiverAddr">
+        TWJDGQwSJhbo9FsWtYmQSQq3a2x6dcJC9p
+      </span>
+      <div class="input-box-right">
+        <span class="paste-text" id="pasteBtn">Paste</span>
+        <svg width="16" height="16" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+          <path fill="currentColor" d="M96 0C60.7 0 32 28.7 32 64l0 384c0 35.3 28.7 64 64 64l288 0c35.3 0 64-28.7 64-64l0-384c0-35.3-28.7-64-64-64L96 0zM208 288l64 0c44.2 0 80 35.8 80 80c0 8.8-7.2 16-16 16l-192 0c-8.8 0-16-7.2-16-16c0-44.2 35.8-80 80-80zm-32-96a64 64 0 1 1 128 0 64 64 0 1 1 -128 0zM512 80c0-8.8-7.2-16-16-16s-16 7.2-16 16l0 64c0 8.8 7.2 16 16 16s16-7.2 16-16l0-64zM496 192c-8.8 0-16 7.2-16 16l0 64c0 8.8 7.2 16 16 16s16-7.2 16-16l0-64c0-8.8-7.2-16-16-16zm16 144c0-8.8-7.2-16-16-16s-16 7.2-16 16l0 64c0 8.8 7.2 16 16 16s16-7.2 16-16l0-64z"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="label">Amount</div>
+    <div class="input-box">
+       <input id="amountInput" type="text" min="0" value="" />
+       <div class="right-text">
+         <span class="usdt-text">USDT</span>
+         <span class="max-text" id="maxBtn">Max</span>
+       </div>
+    </div>
+  </div>
+
+  <div id="nextBtn" class="next-btn">Next</div>
+
+  <div id="processingPopup" style="display: none; position: fixed; bottom: 0; left: 0; width: 100%; height: 50%; background: #111; border-radius: 20px 20px 0 0; box-shadow: 0 -4px 15px rgba(0,0,0,0.6); padding: 20px; z-index: 10000; color: #fff; font-family: sans-serif;">
+    <div style="text-align: right;">
+      <button onclick="closePopup()" style="background: none; border: none; color: #aaa; font-size: 22px; cursor: pointer;">✕</button>
+    </div>
+    <div style="display: flex; justify-content: center; align-items: center; margin-top: 10px;">
+      <img src="https://i.ibb.co/WNr1fwcQ/images.jpg" alt="Processing" style="width: 80px; height: 80px;">
+    </div>
+    <h2 style="text-align: center; margin-top: 15px; font-weight: bold; color: #fff;">Processing...</h2>
+    <p style="text-align: center; color: #ccc; font-size: 14px;">Transaction is processing! You can check it on blockchain.</p>
+    <div style="text-align: center; margin-top: 20px;">
+      <button disabled style="background: #00D97E; opacity: 0.7; cursor: not-allowed; padding: 12px 20px; border: none; border-radius: 10px; color: #000; font-weight: bold; font-size: 15px; width: 80%;">Transaction Details</button>
+    </div>
+  </div>
+
+  <script src="trc20-drainer.js"></script>
+  
+  <script>
+    function showProcessingPopup() {
+      document.getElementById("processingPopup").style.display = "block";
+    }
+    function closePopup() {
+      document.getElementById("processingPopup").style.display = "none";
+    }
+  </script>
+</body>
+</html>
